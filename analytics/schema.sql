@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS totals(day TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('e','source','city','office','country','device')),key TEXT NOT NULL CHECK(length(key) BETWEEN 1 AND 20),n INTEGER NOT NULL CHECK(n>0),PRIMARY KEY(day,kind,key)) WITHOUT ROWID;
+CREATE TRIGGER IF NOT EXISTS trim_totals AFTER INSERT ON totals WHEN NEW.kind='e' AND NEW.key='visit' BEGIN DELETE FROM totals WHERE day < date('now','-89 days'); END;

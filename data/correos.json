@@ -1,0 +1,128 @@
+{
+  "EBELG": {
+    "source": "https://ebelg.cancilleria.gob.ar/es/cambio-de-domicilio-10",
+    "checked": "2026-12-25",
+    "email": "consulares_ebelg@mrecic.gov.ar",
+    "note": "Pedí cita por correo y adjuntá una copia escaneada del DNI.",
+    "confidence": "alta"
+  },
+  "CAREN": {
+    "source": "https://caren.cancilleria.gob.ar/es/actualizaci%C3%B3n-del-dni-y-cambio-de-domicilio",
+    "checked": "2026-12-25",
+    "email": "caren@mrecic.gov.ar",
+    "note": "Para adultos, pedí turno con copias del DNI anterior, la partida de nacimiento y el registro de matrícula completo o un comprobante de domicilio en la jurisdicción.",
+    "confidence": "alta"
+  },
+  "CENCA": {
+    "source": "https://cenca.cancilleria.gob.ar/es/cambio-de-domicilio-12",
+    "checked": "2026-12-25",
+    "email": "cenca@mrecic.gov.ar",
+    "note": "Escribí para coordinar la cita y la presentación de documentos. La sede también pide completar el formulario en línea.",
+    "confidence": "alta"
+  },
+  "CRECI": {
+    "source": "https://creci.cancilleria.gob.ar/es/tr%C3%A1mite-de-dni-y-cambio-de-domicilio",
+    "checked": "2026-12-25",
+    "email": "creci@mrecic.gov.ar",
+    "note": "Para adultos, pedí turno con copias del DNI anterior y del registro de matrícula completo o un comprobante de domicilio en la jurisdicción.",
+    "confidence": "alta"
+  },
+  "CSIGO": {
+    "source": "https://csigo.cancilleria.gob.ar/es/content/cambio-de-domicilio-5",
+    "checked": "2026-12-25",
+    "email": "argentinos_csigo@mrecic.gov.ar",
+    "note": "Pedí turno con nombre completo, DNI y trámite. «Modalidad de turnos» pide trámite y apellido en el asunto y celular en el mensaje. La guía de DNI añade ciudad y copias de DNI, cédula chilena y pasaporte si tenés.",
+    "confidence": "alta"
+  },
+  "CTORO": {
+    "source": "https://ctoro.cancilleria.gob.ar/es/node/641",
+    "checked": "2026-12-25",
+    "email": "consular_ctoro@mrecic.gov.ar",
+    "note": "Enviá el DNI anterior escaneado para revisión. Si no lo tenés, consultá las alternativas de «Nuevo ejemplar». La sede asigna turno después de verificar la documentación.",
+    "confidence": "alta"
+  },
+  "EDINA": {
+    "source": "https://edina.cancilleria.gob.ar/es/dni-%E2%80%93-cambio-de-domicilio",
+    "checked": "2026-12-25",
+    "email": "consulares.edina@mrecic.gov.ar",
+    "note": "En un solo correo, adjuntá PDF legibles de ambas caras del DNI y del Formulario Único completo y firmado. Si corresponde, incluí la denuncia por robo o extravío y, si no estás matriculado, el cupón del recurrente.",
+    "confidence": "alta"
+  },
+  "EISIA": {
+    "source": "https://eisia.cancilleria.gob.ar/es/nuevo-ejemplar-por-cambio-de-domicilio",
+    "checked": "2026-12-25",
+    "email": "consulares_eisia@mrecic.gov.ar",
+    "note": "Pedí cita previa por correo si residís en Indonesia o Timor-Leste. No se indican adjuntos para el primer contacto.",
+    "confidence": "alta"
+  },
+  "EQATR": {
+    "source": "https://eqatr.cancilleria.gob.ar/es/cambio-de-domicilio-en-dni",
+    "checked": "2026-12-25",
+    "email": "secon_eqatr@mrecic.gov.ar",
+    "note": "Pedí turno por correo. Después de pagar el arancel, enviá el comprobante a la misma dirección.",
+    "confidence": "alta"
+  },
+  "EVIET": {
+    "source": "https://eviet.cancilleria.gob.ar/es/content/cambio-de-domicilio-7",
+    "checked": "2026-12-25",
+    "email": "consulareviet@mrecic.gov.ar",
+    "note": "Pedí turno con al menos dos días hábiles de anticipación y adjuntá una copia escaneada del DNI.",
+    "confidence": "alta"
+  },
+  "CURUG": {
+    "source": "https://curug.cancilleria.gob.ar/es/actualizaci%C3%B3n-de-domicilio-real-en-dni",
+    "checked": "2026-12-25",
+    "email": "curug@mrecic.gov.ar",
+    "note": "Pedí turno por correo o por teléfono para actualizar el domicilio. Consultá el horario de atención antes de llamar.",
+    "confidence": "alta"
+  },
+  "ECHIN": {
+    "source": "https://echin.cancilleria.gob.ar/es/content/obtenci%C3%B3n-del-documento-nacional-de-identidad-dni",
+    "checked": "2026-12-25",
+    "email": "tramites.argentinos.beijing@mrecic.gov.ar",
+    "note": "Pedí turno por correo para cambio de domicilio. Confirmá que tu dirección corresponda a Beijing.",
+    "confidence": "alta"
+  },
+  "EGUAT": {
+    "source": "https://eguat.cancilleria.gob.ar/es/node/3163",
+    "checked": "2026-12-25",
+    "email": "consular-eguat@mrecic.gov.ar",
+    "note": "Pedí turno por correo y llevá un comprobante de tu domicilio en la jurisdicción.",
+    "confidence": "alta"
+  },
+  "EINDI": {
+    "source": "https://eindi.cancilleria.gob.ar/es/documento-nacional-de-identidad-dni-renaper",
+    "checked": "2026-12-25",
+    "email": "secon_eindi@mrecic.gov.ar",
+    "note": "La cita es presencial. Revisá en la página oficial qué documentación hay que adelantar por correo y cómo acreditar el domicilio.",
+    "confidence": "alta"
+  },
+  "EPBAJ": {
+    "source": "https://epbaj.cancilleria.gob.ar/es/node/3982",
+    "checked": "2026-12-25",
+    "email": "consular_epbaj@mrecic.gov.ar",
+    "note": "Pedí turno por teléfono o por correo y llevá una constancia del nuevo domicilio en la jurisdicción.",
+    "confidence": "alta"
+  },
+  "ESUEC": {
+    "source": "https://esuec.cancilleria.gob.ar/es/cambio-de-domicilio-3",
+    "checked": "2026-12-25",
+    "email": "consulares_esuec@mrecic.gov.ar",
+    "note": "Si residís en Suecia, pedí turno por correo. Revisá primero los datos que solicita la embajada.",
+    "confidence": "alta"
+  },
+  "CANTO": {
+    "source": "https://canto.cancilleria.gob.ar/es/aviso-importante-elecciones-2027",
+    "note": "Escribí para coordinar la actualización del domicilio en el DNI.",
+    "checked": "2026-12-25",
+    "email": "cantotramites@mrecic.gov.ar",
+    "confidence": "alta"
+  },
+  "CBEIJ": {
+    "source": "https://cbeij.cancilleria.gob.ar/es/elecciones-2027-argentinos-en-el-exterior-1",
+    "note": "Contactá al consulado por correo para cambiar el domicilio en el DNI.",
+    "checked": "2026-12-25",
+    "email": "tramites.argentinos.beijing@mrecic.gov.ar",
+    "confidence": "alta"
+  }
+}

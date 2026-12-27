@@ -1,0 +1,98 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pillow"]
+# ///
+"""Build the public static site without reading any local configuration."""
+import base64
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import sol_icons
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def text(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def data(name):
+    return json.loads(text(f"data/{name}.json"))
+
+
+def inline(value, **options):
+    return json.dumps(value, **options).replace("<", r"\u003c")
+
+
+def modules():
+    parts = []
+    for name in ("config", "routes", "booking", "geo", "world"):
+        source = text(f"js/{name}.js")
+        if name == "routes":
+            source += "\nObject.assign(routes," + inline(data("rutas"), ensure_ascii=False) + ");\n"
+        parts.append(re.sub(r"^import .*$", "", source, flags=re.M).replace("export ", "") + "\n")
+    for name, key in (("offices", "consulates"), ("cities", "cities")):
+        payload = inline(data(key), ensure_ascii=False, separators=(",", ":"))
+        parts.append(f"const {name}={payload};\n")
+    return "".join(parts)
+
+
+def contacts():
+    appointments = data("correos")
+    questions = data("consultas")
+    if appointments.keys() & questions.keys():
+        raise ValueError("A contact cannot be both inquiry-only and a booking channel")
+    verified = {}
+    for office, entry in {**appointments, **questions}.items():
+        if not re.fullmatch("[A-Z]{5}", office) or not re.fullmatch(
+            r"[a-z0-9._-]+@(?:mrecic|cancilleria)\.go[bv]\.ar", entry["email"]
+        ):
+            raise ValueError(f"Check consular contact: {office}")
+        if office in appointments and entry["confidence"] == "alta":
+            if not entry["source"].startswith(f"https://{office.lower()}.cancilleria.gob.ar/"):
+                raise ValueError(f"Check booking source: {office}")
+            verified[office] = entry["email"]
+    return (text("js/flow.js")
+            .replace("/*CONTACTS*/{}", inline(verified))
+            .replace("/*INQUIRIES*/{}", inline({k: e["email"] for k, e in questions.items()}))
+            .replace("/*REQS*/{}", inline({k: appointments[k]["note"] for k in verified}, ensure_ascii=False)))
+
+
+def render():
+    html = text("src/index.html.in")
+    inputs = {"modules": modules(), "js/flow.js": contacts()}
+    for path in ("assets/fonts/instrument-sans-latin.woff2", "assets/sun.png", "assets/globe.jpg", "data/world.gz"):
+        inputs[path] = base64.b64encode((ROOT / path).read_bytes()).decode("ascii")
+    for path in ("js/city-viewport.js", "js/dni.js", "css/dni.css", "js/vote.js", "analytics/traffic.js"):
+        inputs[path] = text(path)
+    inputs["analytics/client.js"] = text("analytics/client.js").replace(
+        "__COUNT_URL__", "https://counts.empadronate.com/v1/count")
+    for key, value in inputs.items():
+        marker = "{{" + key + "}}"
+        if html.count(marker) != 1:
+            raise ValueError(f"Expected one template marker for {key}")
+        html = html.replace(marker, value)
+    if html.lower().count("<script") != 1 or html.lower().count("</script>") != 1:
+        raise ValueError("Unexpected script boundary")
+    if re.search(r"\{\{[a-zA-Z][\w./-]*\}\}|file://|/(Users|home)/|@icloud\.com|localhost|__COUNT_URL__", html):
+        raise ValueError("Unexpected local reference or unfilled marker")
+    return html
+
+
+def build(target):
+    if target.exists() and (not target.is_dir() or any(target.iterdir())):
+        raise SystemExit("Use an empty output directory")
+    html = render()
+    target.mkdir(parents=True, exist_ok=True)
+    sol_icons.build(target)
+    for path in ("assets/sol-2027.jpg", "assets/empadronate-2027.jpg", "analytics/privacidad.html", "vercel.json"):
+        shutil.copyfile(ROOT / path, target / Path(path).name)
+    (target / "index.html").write_bytes(html.encode("utf-8"))
+    print(f"Built {target}")
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1] if len(sys.argv) > 1 else "dist").resolve())

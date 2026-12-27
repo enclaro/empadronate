@@ -1,0 +1,93 @@
+{
+  "CURUG": {
+    "kind": "email",
+    "source": "https://curug.cancilleria.gob.ar/es/actualizaci%C3%B3n-de-domicilio-real-en-dni",
+    "note": "Pedí turno por correo o por teléfono para actualizar el domicilio. Consultá el horario de atención antes de llamar.",
+    "checked": "2026-12-25"
+  },
+  "ECHIN": {
+    "kind": "email",
+    "source": "https://echin.cancilleria.gob.ar/es/content/obtenci%C3%B3n-del-documento-nacional-de-identidad-dni",
+    "note": "Pedí turno por correo para cambio de domicilio. Confirmá que tu dirección corresponda a Beijing.",
+    "checked": "2026-12-25"
+  },
+  "ECOLO": {
+    "kind": "email",
+    "source": "https://ecolo.cancilleria.gob.ar/es/content/nuevo-dni-electronico-cambio-de-domicilio",
+    "note": "La embajada pide turno por correo. Uno de los enlaces no coincide con la dirección publicada. Confirmá el destinatario con la embajada antes de escribir.",
+    "checked": "2026-12-25"
+  },
+  "EGUAT": {
+    "kind": "email",
+    "source": "https://eguat.cancilleria.gob.ar/es/node/3163",
+    "note": "Pedí turno por correo y llevá un comprobante de tu domicilio en la jurisdicción.",
+    "checked": "2026-12-25"
+  },
+  "EINDI": {
+    "kind": "email",
+    "source": "https://eindi.cancilleria.gob.ar/es/documento-nacional-de-identidad-dni-renaper",
+    "note": "La cita es presencial. Revisá en la página oficial qué documentación hay que adelantar por correo y cómo acreditar el domicilio.",
+    "checked": "2026-12-25"
+  },
+  "EPBAJ": {
+    "kind": "email",
+    "source": "https://epbaj.cancilleria.gob.ar/es/node/3982",
+    "note": "Pedí turno por teléfono o por correo y llevá una constancia del nuevo domicilio en la jurisdicción.",
+    "checked": "2026-12-25"
+  },
+  "ESUEC": {
+    "kind": "email",
+    "source": "https://esuec.cancilleria.gob.ar/es/cambio-de-domicilio-3",
+    "note": "Si residís en Suecia, pedí turno por correo. Revisá primero los datos que solicita la embajada.",
+    "checked": "2026-12-25"
+  },
+  "CGPAZ": {
+    "kind": "instructions",
+    "source": "https://cgpaz.cancilleria.gob.ar/es/content/principales-tr%C3%A1mites-consulares",
+    "note": "Buscá «Cambios de domicilio»: se aplican los requisitos de un DNI nuevo. Confirmá el turno antes de ir.",
+    "checked": "2026-12-25"
+  },
+  "CRIOJ": {
+    "kind": "instructions",
+    "source": "https://crioj.cancilleria.gob.ar/es/preguntas-frecuentes-sobre-tr%C3%A1mites-de-renaper-dni-yo-pasaportes",
+    "note": "Para residentes de Río de Janeiro o Espírito Santo. La cita es presencial. Verificá con el consulado si el turnero ya está habilitado.",
+    "checked": "2026-12-25"
+  },
+  "EDOMI": {
+    "kind": "instructions",
+    "source": "https://edomi.cancilleria.gob.ar/es/content/cambios-de-domicilio-0",
+    "note": "La embajada indica que hay que completar, imprimir y firmar un formulario. Confirmá que esté vigente antes de usarlo.",
+    "checked": "2026-12-25"
+  },
+  "EEARB": {
+    "kind": "instructions",
+    "source": "https://eearb.cancilleria.gob.ar/es/content/dni-15",
+    "note": "La sección consular informa que el cambio genera un DNI nuevo. Consultá los requisitos y cómo pedir turno antes de ir.",
+    "checked": "2026-12-25"
+  },
+  "ERICA": {
+    "kind": "instructions",
+    "source": "https://erica.cancilleria.gob.ar/es/content/nuevo-dni-y-pasaporte-biom%C3%A9trico",
+    "note": "Buscá el punto e), «Cambio de domicilio». Verificá qué documento llevar y cómo pedir turno antes de ir.",
+    "checked": "2026-12-25"
+  },
+  "CTENE": {
+    "kind": "direct",
+    "checked": "2026-12-25",
+    "source": "https://ctene.cancilleria.gob.ar/es/node/87960/",
+    "booking": "https://turnos.argentina.gob.ar/turnos/seleccionTurno/3084/pais/10/prov/79/loc/2890/pda/3645",
+    "note": "Pedí cita para cambio de domicilio en Canarias. Revisá los requisitos del certificado de empadronamiento y llevá el DNI original si lo tenés. La fecha nacional todavía no está confirmada."
+  },
+  "CANTO": {
+    "source": "https://canto.cancilleria.gob.ar/es/aviso-importante-elecciones-2027",
+    "note": "Escribí para coordinar la actualización del domicilio en el DNI.",
+    "checked": "2026-12-25",
+    "kind": "email"
+  },
+  "CBEIJ": {
+    "source": "https://cbeij.cancilleria.gob.ar/es/elecciones-2027-argentinos-en-el-exterior-1",
+    "note": "Contactá al consulado por correo para cambiar el domicilio en el DNI.",
+    "checked": "2026-12-25",
+    "kind": "email"
+  }
+}

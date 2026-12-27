@@ -1,0 +1,327 @@
+{
+  "CALEG": {
+    "email": "caleg@cancilleria.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CBELO": {
+    "email": "cbelo@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CBONN": {
+    "email": "cbonn@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CCOCH": {
+    "email": "ccoch@cancilleria.gob.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CCOLO": {
+    "email": "ccolo@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CCURI": {
+    "email": "ccuri@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CFBEN": {
+    "email": "cfben@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CFDIG": {
+    "email": "cfdig@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CFLOR": {
+    "email": "cflor@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CGEST": {
+    "email": "cgest@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CGMUM": {
+    "email": "consular_cgmum@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CGUAN": {
+    "email": "cguan@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CGUAY": {
+    "email": "cguay@cancilleria.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CJOHA": {
+    "email": "cjoha@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CLIMA": {
+    "email": "clima@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CMALD": {
+    "email": "cmald@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CPAYS": {
+    "email": "cpays@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CPMON": {
+    "email": "cpmon@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CSBAH": {
+    "email": "consulares_csbah@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CSCRS": {
+    "email": "renaper_cscrs@mrecic.gov.ar",
+    "source": "https://cscrs.cancilleria.gob.ar/es/dni-5",
+    "checked": "2026-12-25"
+  },
+  "CSHAN": {
+    "email": "cshan@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CSLTO": {
+    "email": "cslto@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CTARI": {
+    "email": "ctari@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "CVALP": {
+    "email": "cvalp@cancilleria.gob.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EANGO": {
+    "email": "eango@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EARAB": {
+    "email": "secon_earab@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EARME": {
+    "email": "earme@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EASIR": {
+    "email": "easir@cancilleria.gob.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EAZER": {
+    "email": "eazer@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EBARB": {
+    "email": "ebarb@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EBULG": {
+    "email": "consulares_ebulg@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ECHES": {
+    "email": "eches@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ECORE": {
+    "email": "ecore@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ECUBA": {
+    "email": "consulares_ecuba@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EECUA": {
+    "email": "eecua@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EFILI": {
+    "email": "efili@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EFRUS": {
+    "email": "efrus@cancilleria.gob.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EGREC": {
+    "email": "egrec@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EGUYA": {
+    "email": "eguya@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EHAIT": {
+    "email": "ehait@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EHOND": {
+    "email": "consulares_ehond@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EIRLA": {
+    "email": "eirla@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EISRA": {
+    "email": "eisra@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EJAMA": {
+    "email": "ejama@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EJAPO": {
+    "email": "ejapo@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EKENY": {
+    "email": "consulkenya@cancilleria.gob.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EKUWA": {
+    "email": "ekuwa@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ELBNO": {
+    "email": "elbno@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EMARR": {
+    "email": "emarr@cancilleria.gob.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EMOZA": {
+    "email": "emoza@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EMSIA": {
+    "email": "emsia@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ENIGE": {
+    "email": "consulares_enige@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EPAKI": {
+    "email": "epaki@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EPNMA": {
+    "email": "consuladopanama@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EPOLO": {
+    "email": "secons.epolo@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EPORT": {
+    "email": "eport@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ERUMA": {
+    "email": "eruma@cancilleria.gob.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ESALV": {
+    "email": "esalv@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ESERB": {
+    "email": "eserb@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ESURI": {
+    "email": "esuri@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ETRIN": {
+    "email": "etrin@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ETUNE": {
+    "email": "etune@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "ETURQ": {
+    "email": "eturq@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EUCRA": {
+    "email": "secon_eucra@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  },
+  "EUNGR": {
+    "email": "secon_eungr@mrecic.gov.ar",
+    "source": "https://cancilleria.gob.ar/userfiles/datos/lista-sedes-datos.csv",
+    "checked": "2026-12-25"
+  }
+}

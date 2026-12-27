@@ -1,0 +1,72 @@
+[data-dni-card] {
+  display:block; position:relative; width:min(100%,223px); aspect-ratio:85.6/54;
+  margin:0; padding:0; border:0; border-radius:12px; background:none;
+  color:var(--navy,#102846); perspective:1500px; user-select:none;
+}
+@media(max-width:370px),(max-height:670px){[data-dni-card]{width:min(100%,187px)}}
+[data-dni-card]:disabled { cursor:default; opacity:1; -webkit-text-fill-color:currentColor }
+[data-dni-card]::before {
+  content:''; position:absolute; inset:85% 2% -5%;
+  background:radial-gradient(ellipse closest-side,#15395938,transparent); pointer-events:none;
+}
+[data-dni-card] .dni08-lift, [data-dni-card] .dni08-turn {
+  position:absolute; inset:0; transform-style:preserve-3d; pointer-events:none;
+}
+[data-dni-card] .dni08-lift { inset:0 }
+[data-dni-card] .dni08-turn { transform:rotateY(-180deg) }
+[data-dni-card] [data-dni-face] {
+  position:absolute; inset:0; overflow:hidden; border-radius:5% / 8.57%;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  box-shadow:0 0 0 1px #16385430,0 1px 2px #112b4538;
+}
+[data-dni-card] [data-dni-face=back] { transform:rotateY(180deg) }
+#thread .dni [data-dni-card] svg, [data-dni-card] svg {
+  width:100%; height:100%; margin:0; display:block; overflow:hidden;
+}
+[data-dni-card] [data-dni-face]::after {
+  content:''; position:absolute; inset:0; border-radius:inherit;
+  box-shadow:inset 0 1px 1px #ffffffc9,inset 0 -1px 1px #173a5526;
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-dni-card]:not([data-phase=back]) { --dni08-wait:1150ms }
+  [data-dni-card]:not([data-phase=back]) .dni08-lift { animation:dni08-lift 920ms var(--dni08-wait) both }
+  [data-dni-card]:not([data-phase=back]) .dni08-turn { animation:dni08-turn 920ms var(--dni08-wait) both }
+  [data-dni-card]:not([data-phase=back])::before { animation:dni08-shadow 920ms var(--dni08-wait) both }
+  [data-dni-card]:not([data-phase=back]) [data-dni-face]::before {
+    content:''; position:absolute; inset:0; background:linear-gradient(112deg,transparent 29%,#fffa,transparent 64%);
+    animation:dni08-light 920ms var(--dni08-wait) both;
+  }
+  [data-dni-card]:not([data-phase=back]) .dni08-mark, [data-dni-card]:not([data-phase=back]) .dni08-arrow { opacity:0 }
+  [data-dni-card][data-phase=back] .dni08-mark { transform-origin:76px 24px; animation:dni08-mark 330ms var(--ease,ease-out) both }
+  [data-dni-card][data-phase=back] .dni08-arrow { animation:dni08-point 300ms 135ms var(--ease,ease-out) both }
+}
+@keyframes dni08-lift {
+  0% { transform:translateY(0) rotateZ(0) rotateX(0) scale(1); animation-timing-function:cubic-bezier(.33,0,.22,1) }
+  39% { transform:translateY(-5px) rotateZ(-2deg) rotateX(2deg) scale(1.046); animation-timing-function:cubic-bezier(.36,0,.24,1) }
+  88% { transform:translateY(1px) rotateZ(.35deg) rotateX(-1deg) scale(.996) }
+  100% { transform:translateY(0) rotateZ(0) rotateX(0) scale(1) }
+}
+@keyframes dni08-turn {
+  0% { transform:rotateY(0) }
+  17% { transform:rotateY(5deg); animation-timing-function:cubic-bezier(.42,0,.22,1) }
+  86% { transform:rotateY(-182deg) }
+  100% { transform:rotateY(-180deg) }
+}
+@keyframes dni08-shadow {
+  0%,100% { transform:none; opacity:1 }
+  47% { transform:translateY(3px) scale(.55,.9); opacity:.38 }
+}
+@keyframes dni08-light {
+  0%,15% { transform:translateX(-80%) }
+  80%,100% { transform:translateX(80%) }
+}
+@keyframes dni08-mark { from { transform:scaleX(.08); opacity:0 } to { transform:scaleX(1); opacity:1 } }
+@keyframes dni08-point { from { transform:translateX(11px); opacity:0 } to { transform:none; opacity:1 } }
+
+#thread>.dni{align-self:flex-start;margin:5px 0 6px 14px;max-width:calc(100% - 28px);flex:none}
+#thread>.dni [data-dni-face]{box-shadow:0 0 0 1px #193e5a27,0 2px 3px #10284614,0 7px 16px -8px #10284647}
+#thread>.dni [data-dni-face] svg{font-family:Instrument, sans-serif}
+#thread>.dni [data-dni-face] text{font-weight:680}
+#thread>.dni [data-dni-card]{transition:scale .15s ease-out}
+@media(max-height:480px){#thread>.dni{width:152px}}
+@media(prefers-reduced-motion:reduce){#thread>.dni{transition:none}}
