@@ -2,11 +2,14 @@ function mountDni(card) {
   const button = document.createElement('button');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const id = `dni-${crypto.getRandomValues(new Uint32Array(3)).join('-')}`;
-  const description = 'En el dorso, DOMICILIO está arriba de LUGAR DE NACIMIENTO.';
+  const description = pair('En el dorso, DOMICILIO está arriba de LUGAR DE NACIMIENTO.',
+    'On the back, DOMICILIO (address) is above LUGAR DE NACIMIENTO (place of birth).');
   button.type = 'button';
   button.dataset.dniCard = '';
-  button.setAttribute('aria-label', 'Repetir el giro del DNI. ' + description);
-  button.title = 'Repetir el giro del DNI';
+  if (!motion.matches) {
+    bind(button, pair('Repetir el giro del DNI. ' + description.es, 'Replay the DNI flip. ' + description.en), 'ariaLabel');
+    bind(button, pair('Repetir el giro del DNI', 'Replay the DNI flip'), 'title');
+  }
 
   const face = (side, fields) => `
     <span data-dni-face="${side}"><svg viewBox="0 0 320 202" focusable="false" fill="#153757">
@@ -46,7 +49,7 @@ function mountDni(card) {
       button.dataset.phase = 'back';
       button.disabled = true;
       button.removeAttribute('title');
-      button.setAttribute('aria-label', description);
+      bind(button, description, 'ariaLabel');
       return;
     }
     button.dataset.phase = 'front';

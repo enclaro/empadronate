@@ -23,11 +23,14 @@ uv run scripts/build.py dist
 python3 -m http.server 8080 --directory dist --bind 127.0.0.1
 ```
 
+La guía abre en español. Usá `?lang=en` para abrirla en inglés o `?lang=es` para español. Cambiar de idioma conserva la conversación sin guardar respuestas ni búsquedas en la URL. Si actualizás los requisitos de una oficina, revisá también `data/instructions.en.json`.
+
 ## Pruebas
 
 ```bash
 node --test tests/*.mjs
 uv run tests/browser.py dist/index.html
+uv run tests/languages.py dist
 ```
 
 La web se genera a partir de `src/index.html.in`, `js/`, `assets/`, `css/` y `data/`. Para alojar una copia, publicá solo `dist/`. Los contadores de uso solo se activan en el dominio original. El código del contador y el esquema sin datos están en `analytics/`.

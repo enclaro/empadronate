@@ -49,8 +49,11 @@ h1{font:400 clamp(46px,min(7.7vw,8dvh),84px)/.94 'Times New Roman',serif;letter-
 @media(max-height:590px) and (min-width:585px){#front{display:grid;grid-template-columns:min(29vw,46dvh) 1fr;justify-items:center;column-gap:18px;row-gap:10px}#atlas{width:100%;grid-row:1/4}h1{font-size:clamp(29px,5vw,38px)}#why{font-size:16px}#days{font-size:22px}}
 
 {{css/dni.css}}
-</style></head><body><header id="bar"><button id="brand" aria-label="Empadronate, volver al inicio"><img alt="" src="data:image/png;base64,{{assets/sun.png}}">Empadronate</button><button id="back" hidden>Volver</button></header>
-<main><section id="home" class="intro"><div id="front"><button type="button" id="atlas" class="trace" aria-label="Volver a conectar las ciudades con la Argentina" title="Reproducir conexiones"><img alt="" width="806" height="656" src="data:image/jpeg;base64,{{assets/globe.jpg}}"><svg viewBox="0 0 806 656"><path pathLength="1" d="M213 210C306 197 368 372 364 529"/><path pathLength="1" d="M604 152C491 110 403 279 364 529"/><path pathLength="1" d="M334 184 Q449 228 364 529"/><path pathLength="1" d="M562 183 Q406 259 364 529"/><path pathLength="1" d="M466 415 Q409 428 364 529"/><g fill="var(--sent)" stroke="none"><ellipse cx="334" cy="184" rx="5" ry="5"/><ellipse cx="562" cy="183" rx="5" ry="5"/><ellipse cx="466" cy="415" rx="5" ry="5"/></g><circle cx="364" cy="529" r="25"/></svg></button><h1>Votá desde el exterior</h1><div id="clock"><strong id="days"></strong> <span id="why"></span></div><button class="gold" id="start">Empezar</button></div><footer>Guía independiente · <a target="_blank" rel="noopener noreferrer" href="https://x.com/gminoprio">G. Minoprio</a> · <a href="/privacidad.html" target="_blank" rel="noopener noreferrer">Privacidad</a></footer></section>
+{{css/languages.css}}
+#back{margin-left:auto;margin-right:18px}
+@media(max-width:370px){#bar{padding-inline:12px}#brand{font-size:21px;gap:5px}#brand img{width:26px}#back{margin-right:10px}}
+</style></head><body><header id="bar"><button id="brand" aria-label="Empadronate, volver al inicio"><img alt="" src="data:image/png;base64,{{assets/sun.png}}">Empadronate</button><button id="back" hidden>Volver</button>{{src/languages.html}}</header>
+<main><section id="home" class="intro"><div id="front"><button type="button" id="atlas" class="trace" aria-label="Volver a conectar las ciudades con la Argentina" title="Reproducir conexiones"><img alt="" width="806" height="656" src="data:image/jpeg;base64,{{assets/globe.jpg}}"><svg viewBox="0 0 806 656"><path pathLength="1" d="M213 210C306 197 368 372 364 529"/><path pathLength="1" d="M604 152C491 110 403 279 364 529"/><path pathLength="1" d="M334 184 Q449 228 364 529"/><path pathLength="1" d="M562 183 Q406 259 364 529"/><path pathLength="1" d="M466 415 Q409 428 364 529"/><g fill="var(--sent)" stroke="none"><ellipse cx="334" cy="184" rx="5" ry="5"/><ellipse cx="562" cy="183" rx="5" ry="5"/><ellipse cx="466" cy="415" rx="5" ry="5"/></g><circle cx="364" cy="529" r="25"/></svg></button><h1 id="headline">Votá desde el exterior</h1><div id="clock"><strong id="days"></strong> <span id="why"></span></div><button class="gold" id="start">Empezar</button></div><footer><span id="independent">Guía independiente</span> · <a target="_blank" rel="noopener noreferrer" href="https://x.com/gminoprio">G. Minoprio</a> · <a id="privacy" href="/privacidad.html" target="_blank" rel="noopener noreferrer">Privacidad</a></footer></section>
 <section id="chat" hidden aria-label="Guía paso a paso"><div id="thread" role="log" aria-live="polite"></div><div id="dock"></div></section></main><dialog id="sharebox" aria-labelledby="shareTitle"><header><strong id="shareTitle">Compartí la guía</strong><button class="share" id="closeShare">Cerrar</button></header>
 <canvas id="story" width="1080" height="1920" aria-label="Vista previa de la historia"></canvas>
 <p id="shareText"></p><small id="shareStatus" role="status"></small>
@@ -58,30 +61,33 @@ h1{font:400 clamp(46px,min(7.7vw,8dvh),84px)/.94 'Times New Roman',serif;letter-
 </dialog><script>
 'use strict';
 {{modules}}
+{{js/languages.js}}
+{{js/i18n.js}}
 
 const by=id=>document.getElementById(id),home=by('home'),chat=by('chat'),thread=by('thread'),dock=by('dock'),back=by('back'),start=by('start');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');let stage='home',area=null,chosen=null,historyStack=[],phrase='',busy=false;
 function clock(){const c=countdown(), projected=c.status==='projected';
- const left=c.days===1?(projected?'Falta alrededor de 1 día':'Falta 1 día'):`Faltan ${projected?'unos ':''}${c.days} días`;
- by('days').textContent=c.phase==='before'?left:'Elecciones 2027';
+ const en=language==='en';
+ const left=en?`${projected?'About ':''}${c.days} ${c.days===1?'day':'days'} left`:c.days===1?(projected?'Falta alrededor de 1 día':'Falta 1 día'):`Faltan ${projected?'unos ':''}${c.days} días`;
+ by('days').textContent=c.phase==='before'?left:en?'2027 elections':'Elecciones 2027';
  if(c.phase==='before'){const d=by('days'),i=left.search(/\d/);d.textContent=left.slice(0,i);add(d,'span',left.slice(i))}
- by('why').textContent=c.phase==='before'?'para actualizar tu domicilio en el DNI':'Consultá el calendario oficial';
- by('clock').title=projected?'Es una estimación, no un plazo oficial. Si tu DNI está actualizado, consultá el padrón.':'Fecha confirmada por la Cámara Nacional Electoral';}
+ by('why').textContent=en?(c.phase==='before'?'to update the address on your DNI':'Check the official calendar'):c.phase==='before'?'para actualizar tu domicilio en el DNI':'Consultá el calendario oficial';
+ by('clock').title=en?(projected?'This is an estimate, not an official deadline. If your DNI is up to date, check the electoral roll.':'Date confirmed by the National Electoral Chamber'):projected?'Es una estimación, no un plazo oficial. Si tu DNI está actualizado, consultá el padrón.':'Fecha confirmada por la Cámara Nacional Electoral';}
 const atlas=by('atlas');
 function adaptMotion(){atlas.disabled=reduced.matches;atlas.classList.toggle('trace',!reduced.matches)}
 adaptMotion();reduced.addEventListener('change',adaptMotion);
 atlas.onclick=()=>{if(reduced.matches)return;atlas.classList.remove('trace');void atlas.offsetWidth;atlas.classList.add('trace')};
-clock();document.addEventListener('visibilitychange',clock);setInterval(clock,60000);
-function add(parent,tag,text,cls=''){const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el}
+bindPage();document.addEventListener('visibilitychange',clock);setInterval(clock,60000);
+function add(parent,tag,text,cls=''){const el=document.createElement(tag);bind(el,text);el.className=cls;parent.append(el);return el}
 function button(parent,text,fn,cls='choice'){const b=add(parent,'button',text,cls);b.type='button';b.onclick=fn;return b}
-function external(parent,text,url,cls='secondary'){if(url===links.padron&&!rollOpen)return;const a=add(parent,'a',text,cls);a.href=url;a.rel='noopener noreferrer';if(!url.startsWith('mailto:'))a.target='_blank';return a}
+function external(parent,text,url,cls='secondary'){if(url===links.padron&&!rollOpen)return;const a=add(parent,'a',text,cls);bind(a,url,'href');a.rel='noopener noreferrer';if(!local(url).startsWith('mailto:'))a.target='_blank';return a}
 function tell(text,mine=false){return add(thread,'p',text,'msg'+(mine?' mine':''))}
-function details(title,copy,url){const box=add(thread,'details','');add(box,'summary',title);add(box,'p',copy);external(box,'Fuente oficial',url);return box}
+function details(title,copy,url){const box=add(thread,'details','');add(box,'summary',title);add(box,'p',copy);external(box,pair('Fuente oficial', 'Official source'),url);return box}
 {{js/dni.js}}
 function dniGuide(){
- tell('Dalo vuelta y buscá «Domicilio», arriba de «Lugar de nacimiento».');
+ tell(pair('Dalo vuelta y buscá «Domicilio», arriba de «Lugar de nacimiento».', 'Turn it over and look for “Domicilio” (address) above “Lugar de nacimiento” (place of birth).'));
  mountDni(thread);const card=thread.lastElementChild;card.classList.add('dni');
- tell('¿Coincide con tu dirección actual? No hace falta que la escribas.');return card;
+ tell(pair('¿Coincide con tu dirección actual? No hace falta que la escribas.', 'Does it match your current address? You don’t need to type it here.'));return card;
 }
 function bubble(el,delay=0){
  if(reduced.matches)return;
@@ -96,7 +102,7 @@ function arriving(since,delay=0){
 let replyTimer;
 function cancelReply(){for(const el of [thread,dock])el.getAnimations().forEach(anim=>anim.cancel());clearTimeout(replyTimer);by('typing')?.remove();thread.removeAttribute('aria-busy')}
 function typing(motion,finish){
- const node=add(thread,'div','','msg typing');node.id='typing';node.setAttribute('role','status');add(node,'span','Escribiendo…','sr');
+ const node=add(thread,'div','','msg typing');node.id='typing';node.setAttribute('role','status');add(node,'span',pair('Escribiendo…', 'Typing…'),'sr');
  for(let i=0;i<3;i++){
   const dot=add(node,'i','');dot.setAttribute('aria-hidden','true');
   if(motion)dot.animate([{opacity:.4,transform:'none'},{opacity:1,transform:'translateY(-3px)',offset:.31},{opacity:.4,transform:'none',offset:.65},{opacity:.4,transform:'none'}],{duration:520,delay:i*100,iterations:2,easing:'ease-in-out',fill:'backwards'});
@@ -136,8 +142,8 @@ function send(ev,page,text,reply,key=null){if(busy)return;const first=stage==='h
  controls();focusStep();
  if(motion){busy=true;back.disabled=true;travel(rect,mine,first,from);if(first)dots();arriving(since,first?608:275)}
 }
-start.onclick=e=>send(e,'question','Quiero votar desde el exterior','¿Tu DNI ya tiene tu domicilio actual en el exterior?');
-const choices=[['Sí','abroad_same'],['No','argentina'],['No sé','unknown'],['Estoy de viaje','transit']];
+start.onclick=e=>send(e,'question',pair('Quiero votar desde el exterior', 'I want to vote from abroad'),pair('¿Tu DNI ya tiene tu domicilio actual en el exterior?', 'Does your Argentine ID card (DNI) show your current address abroad?'));
+const choices=[[pair('Sí', 'Yes'),'abroad_same'],['No','argentina'],[pair('No sé', 'I’m not sure'),'unknown'],[pair('Estoy de viaje', 'I’m travelling'),'transit']];
 {{js/vote.js}}
 {{js/flow.js}}
 const simplify=normalizeText;
@@ -153,7 +159,7 @@ function build(){const list=new Map();function register(label,code){if(label==='
  for(const o of offices)register(countryName(o));return [...list.values()]}
 function legacyMatches(value){let q=simplify(value);if(q.length<2)return [];if(q==='sf')q='san francisco ca';catalog??=build();const exact=[],prefix=[];for(const x of catalog){if(x.key===q||x.full===q||x.key.startsWith(q+' ')&&simplify(x.label.split(',')[0])===q)exact.push(x);else if(prefix.length<18&&(x.key.startsWith(q)||x.full.startsWith(q)))prefix.push(x)}return exact.concat(prefix).slice(0,18)}
 let worldData,worldFind,loadFailed=false;
-const worldReady=readWorld(Uint8Array.from(atob('{{data/world.gz}}'),v=>v.charCodeAt(0))).then(d=>{worldData=d;worldFind=worldIndex(d)}).catch(()=>{loadFailed=true});
+const worldReady=readWorld(Uint8Array.from(atob('{{data/world.gz}}'),v=>v.charCodeAt(0))).then(d=>{worldData=d;for(const cc of Object.keys(d.countries))placeNames.set(countries.of(cc),english.of(cc));worldFind=worldIndex(d)}).catch(()=>{loadFailed=true});
 function matches(value){
  const q=simplify(value);if(q.length<2||!worldFind&&!loadFailed)return [];
  const modern=worldFind?.(value)||[], known=new Set(modern.map(p=>simplify(p.label)));
@@ -161,37 +167,60 @@ function matches(value){
  if(q==='washington')modern.splice(1,0,...extra.filter(x=>x.label==='Washington State'));
  return [...modern,...extra.filter(x=>q!=='washington'||x.label!=='Washington State')].slice(0,18)
 }
+// Translate only catalogue display names, never queries or routing keys.
+const placeNames=new Map(offices.map(o=>[countryName(o),english.of(o.countryCode)]));
+for(const [es,en] of Object.entries({'EE. UU.':'US','Región':'Region','País o territorio':'Country or territory','Europa':'Europe','Luxemburgo':'Luxembourg','Estados Unidos':'United States'}))placeNames.set(es,en);
+const cityNames=new Map(offices.map(o=>[o.countryCode+':'+o.city,cityEn(o)]));
+function placeText(text,place){
+ const translated=text.split(/(, | · )/).map(part=>{
+  if(place.cc && !place.isArea && part===place.name){
+   return cityNames.get(place.cc+':'+part)??(place.cc==='LU' && part==='Luxemburgo'?'Luxembourg':part);
+  }
+  return placeNames.get(part)??part;
+ }).join('');
+ return pair(text,translated);
+}
 function finder(){
- const note=add(dock,'div','');note.id='note';const live=add(note,'span','Escribí solo tu ciudad, estado o país.');live.setAttribute('role','status');external(note,'Directorio',links.dir,'');
- const form=add(dock,'form','');const label=add(form,'label','Ciudad, estado o país','sr');label.htmlFor='town';const input=add(form,'input','');input.id='town';input.placeholder='Ciudad, estado o país';input.autocomplete='off';input.maxLength=72;input.spellcheck=false;input.type='search';input.setAttribute('aria-controls','results');input.setAttribute('data-1p-ignore','');input.setAttribute('data-lpignore','true');input.value=phrase;
- const list=add(dock,'div','');list.id='results';list.setAttribute('role','group');list.setAttribute('aria-label','Elegí tu localidad');
- const credit=external(dock,'Localidades: GeoNames · CC BY 4.0','https://www.geonames.org/','');credit.id='credit';
+ const note=add(dock,'div','');note.id='note';const live=add(note,'span',pair('Escribí solo tu ciudad, estado o país.', 'Enter only your city, state or country.'));live.setAttribute('role','status');external(note,pair('Directorio', 'Directory'),links.dir,'');
+ const form=add(dock,'form','');const label=add(form,'label',pair('Ciudad, estado o país','City, state or country'),'sr');label.htmlFor='town';const input=add(form,'input','');input.id='town';bind(input,pair('Ciudad, estado o país', 'City, state or country'),'placeholder');input.autocomplete='off';input.maxLength=72;input.spellcheck=false;input.type='search';input.setAttribute('aria-controls','results');input.setAttribute('data-1p-ignore','');input.setAttribute('data-lpignore','true');input.value=phrase;
+ const list=add(dock,'div','');list.id='results';list.setAttribute('role','group');bind(list,pair('Elegí tu localidad', 'Choose your location'),'ariaLabel');
+ const credit=external(dock,pair('Localidades: GeoNames · CC BY 4.0', 'Places: GeoNames · CC BY 4.0'),'https://www.geonames.org/','');credit.id='credit';
  if(!worldFind)worldReady.then(()=>{if(input.isConnected)update()});
- function update(){if(/[0-9@<>]/.test(input.value)){input.value='';phrase='';list.replaceChildren();live.textContent='Solo ciudad, estado o país. No ingreses datos personales.';return}phrase=input.value;const hits=matches(phrase);list.replaceChildren();list.scrollTop=0;live.textContent=simplify(phrase).length<2?'Escribí solo tu ciudad, estado o país.':hits.length?(chosen==='vote'?'Elegí la ciudad de tu DNI.':'Elegí dónde vivís.'):'Probá con tu estado o país. No hace falta la calle.';
- if(loadFailed)live.textContent='Sin índice mundial. Probá con tu país o el directorio.';else if(!worldFind)live.textContent='Cargando localidades…';
- for(const x of hits){const b=button(list,'',e=>pick(x,e.detail>0&&!reduced.matches),'');add(b,'strong',x.cc?x.name:x.code?x.name:x.label.split(',')[0]);add(b,'small',x.cc?x.sub:x.code?`${statesByCode[x.code]} · EE. UU.`:x.label.split(', ').slice(1).join(', '));b.dataset.place=x.label}
+ function update(){if(/[0-9@<>]/.test(input.value)){input.value='';phrase='';list.replaceChildren();bind(live,pair('Solo ciudad, estado o país. No ingreses datos personales.', 'City, state or country only. Don’t enter personal details.'));return}phrase=input.value;const hits=matches(phrase);list.replaceChildren();list.scrollTop=0;bind(live,simplify(phrase).length<2?pair('Escribí solo tu ciudad, estado o país.', 'Enter only your city, state or country.'):hits.length?(chosen==='vote'?pair('Elegí la ciudad de tu DNI.', 'Choose the city on your DNI.'):pair('Elegí dónde vivís.', 'Choose where you live.')):pair('Probá con tu estado o país. No hace falta la calle.', 'Try your state or country. No street address needed.'));
+ if(loadFailed)bind(live,pair('Sin índice mundial. Probá con tu país o el directorio.', 'World index unavailable. Try your country or the directory.'));else if(!worldFind)bind(live,pair('Cargando localidades…', 'Loading places…'));
+ for(const x of hits){
+  const b=button(list,'',e=>pick(x,e.detail>0&&!reduced.matches),'');
+  const name=x.cc||x.code?x.name:x.label.split(',')[0];
+  const sub=x.cc?x.sub:x.code?`${statesByCode[x.code]} · EE. UU.`:x.label.split(', ').slice(1).join(', ');
+  add(b,'strong',placeText(name,x));add(b,'small',placeText(sub,x));b.dataset.place=x.label;
  }
- input.onfocus=queueCityViewport;input.oninput=update;input.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();list.firstElementChild?.focus()}};form.onsubmit=e=>{e.preventDefault();if(list.firstChild)list.firstChild.focus();else live.textContent='Buscá por estado o país, o usá el directorio.'};
+ }
+ input.onfocus=queueCityViewport;input.oninput=update;input.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();list.firstElementChild?.focus()}};form.onsubmit=e=>{e.preventDefault();if(list.firstChild)list.firstChild.focus();else bind(live,pair('Buscá por estado o país, o usá el directorio.', 'Search by state or country, or use the directory.'))};
  list.onkeydown=e=>{if(['ArrowDown','ArrowUp','Escape'].includes(e.key)){e.preventDefault();(e.key==='ArrowDown'?e.target.nextElementSibling||e.target:e.key==='ArrowUp'?e.target.previousElementSibling||input:input).focus()}};update();
 }
 function pick(x,motion){if(stage!=='place'||busy)return;let res=x.cc?worldDistrict(x,offices,worldData):resolve(x.label,offices,cities);let o=res.verified;
  if(!x.cc&&x.code&&(!cities[x.name]?.includes(x.code)&&x.label!=='Los Ángeles, CA'||o?.id!==usOffice(x.code)))o=null;
- next('typing');area=o?{...o,shareCity:(x.cc&&x.name?[...new Set([x.name,x.cc==='US'&&x.region?x.region:x.country].filter(Boolean))].join(', '):x.code?x.name+', '+statesByCode[x.code]:null)}:null;const mine=tell(x.cc?[...new Set([x.name,x.region,x.country].filter(Boolean))].join(', '):x.code?`${x.name}, ${statesByCode[x.code]}`:x.label,true);
+ next('typing');
+ const shareCity=x.cc&&x.name?[...new Set([x.name,x.cc==='US'&&x.region?x.region:x.country].filter(Boolean))].join(', '):x.code?x.name+', '+statesByCode[x.code]:null;
+ area=o?{...o,shareCity:shareCity?placeText(shareCity,x):null}:null;
+ const label=x.cc?[...new Set([x.name,x.region,x.country].filter(Boolean))].join(', '):x.code?`${x.name}, ${statesByCode[x.code]}`:x.label;
+ const mine=tell(placeText(label,x),true);
  if(motion)bubble(mine);
  typing(motion,()=>{
  const oldTop=mine.getBoundingClientRect().top;
  stage=chosen==='vote'?'voting':o?.id==='CLANG'?'local':o?'foreign':'unknown';chat.dataset.step=stage;
  const since=thread.children.length;
- const distance=res.km>0?` A unos ${res.km.toLocaleString('es-AR')} km en línea recta entre ciudades.`:'';
+ const distance=res.km>0?pair(` A unos ${res.km.toLocaleString('es-AR')} km en línea recta entre ciudades.`, ` The cities are about ${res.km.toLocaleString('en-US')} km apart in a straight line.`):pair('','');
  if(stage==='voting')voteResult(x,o);
- else if(x.cc==='AR'){tell('Si vivís en Argentina, no necesitás un consulado para votar. '+rollNotice());chosen='residentAR'}
- else if(!o&&res.nearest){tell('No pude confirmar tu jurisdicción. La oficina más cercana que tengo en tu país es '+res.nearest.city+'.'+distance);details('Antes de viajar','Confirmá con la oficina consular si atiende tu domicilio. La cercanía no determina la jurisdicción.',res.nearest.website)}
- else if(!o){tell('No puedo confirmar qué consulado te corresponde. Probá con otra localidad o revisá la jurisdicción en Cancillería.')}
+ else if(x.cc==='AR'){tell(pair('Si vivís en Argentina, no necesitás un consulado para votar. '+rollNotice().es, 'If you live in Argentina, you don’t need a consulate to vote. '+rollNotice().en));chosen='residentAR'}
+ else if(!o&&res.nearest){tell(pair('No pude confirmar tu jurisdicción. La oficina más cercana que tengo en tu país es '+res.nearest.city+'.'+distance.es, 'I couldn’t confirm your district. The nearest office I found in your country is in '+cityEn(res.nearest)+'.'+distance.en));details(pair('Antes de viajar', 'Before travelling'),pair('Confirmá con la oficina consular si atiende tu domicilio. La cercanía no determina la jurisdicción.', 'Check with the consular office whether it serves your address. Proximity does not determine your district.'),res.nearest.website)}
+ else if(!o){tell(pair('No puedo confirmar qué consulado te corresponde. Probá con otra localidad o revisá la jurisdicción en Cancillería.', 'I can’t confirm which consulate serves your address. Try another town or check the district with the Foreign Ministry.'))}
  else if(o.id==='CLANG'){
- tell('Te corresponde el Consulado argentino en Los Ángeles.');tell(countdown().phase==='before'?'El cambio de domicilio en el DNI es presencial. Para el padrón cuenta el cambio registrado, no pedir el turno.':'La fecha de referencia ya llegó o pasó. Consultá tu situación con la Cámara Nacional Electoral.');
- details('¿Por qué Los Ángeles?',(x.code?`${statesByCode[x.code]} está dentro de su jurisdicción. `:'')+'El consulado que te corresponde depende de dónde vivís, no de la distancia.'+distance,links.juris);
- details('Qué llevar y cuánto cuesta','Llevá el DNI, la partida de nacimiento, la precarga impresa y completa y un comprobante de domicilio. El turno es gratuito. El DNI cuesta USD 15 más recargo. Revisá los requisitos de tu caso antes de ir.',links.dni);
- tell('Buscá «Paso 1 de 2» en el turnero de Los Ángeles. Elegí un turno para cambio de domicilio.');
+ tell(pair('Te corresponde el Consulado argentino en Los Ángeles.', 'Your office is the Argentine Consulate in Los Angeles.'));tell(countdown().phase==='before'?pair('El cambio de domicilio en el DNI es presencial. Para el padrón cuenta el cambio registrado, no pedir el turno.', 'You must update your DNI address in person. What counts for the electoral roll is the registered change, not the booking.'):pair('La fecha de referencia ya llegó o pasó. Consultá tu situación con la Cámara Nacional Electoral.', 'The reference date is today or has passed. Check your status with the National Electoral Chamber.'));
+ details(pair('¿Por qué Los Ángeles?', 'Why Los Angeles?'),pair((x.code?`${statesByCode[x.code]} está dentro de su jurisdicción. `:'')+'El consulado que te corresponde depende de dónde vivís, no de la distancia.'+distance.es,
+ (x.code?`${statesByCode[x.code]} is in its district. `:'')+'Your consulate depends on where you live, not on distance.'+distance.en),links.juris);
+ details(pair('Qué llevar y cuánto cuesta', 'What to bring and how much it costs'),pair('Llevá el DNI, la partida de nacimiento, la precarga impresa y completa y un comprobante de domicilio. El turno es gratuito. El DNI cuesta USD 15 más recargo. Revisá los requisitos de tu caso antes de ir.', 'Bring your DNI, birth record, completed and printed pre-registration form and proof of address. The appointment is free. The DNI costs USD 15 plus a surcharge. Check the requirements for your case before you go.'),links.dni);
+ tell(pair('Buscá «Paso 1 de 2» en el turnero de Los Ángeles. Elegí un turno para cambio de domicilio.', 'Look for “Paso 1 de 2” (Step 1 of 2) on the Los Angeles booking site. Choose a change of address appointment.'));
  }else foreignResult(o,distance);
  controls();focusStep();
  if(motion){
@@ -222,21 +251,22 @@ function pick(x,motion){if(stage!=='place'||busy)return;let res=x.cc?worldDistri
   ctx.lineWidth=1.55;ctx.strokeStyle='#267cbd87';ctx.fillStyle='#11579c';
   for(const arc of atlas.querySelectorAll('path')){ctx.stroke(new Path2D(arc.getAttribute('d')));const p=arc.getPointAtLength(0);ctx.beginPath();ctx.arc(p.x,p.y,5.5,0,Math.PI*2);ctx.fill()}ctx.restore();
   ctx.save();ctx.translate(48,0);label('Empadronate',301,'72px "Times New Roman",serif',410,ink);ctx.restore();
-  label('Votá desde',1170,'145px "Times New Roman",serif');label('el exterior',1295,'145px "Times New Roman",serif');
+  label(language==='en'?'Vote from':'Votá desde',1170,'145px "Times New Roman",serif');label(language==='en'?'abroad':'el exterior',1295,'145px "Times New Roman",serif');
   ctx.lineCap='round';ctx.beginPath();ctx.moveTo(410,1354);ctx.quadraticCurveTo(546,1338,670,1344);ctx.lineWidth=12;ctx.strokeStyle='#ffda57';ctx.stroke();
-  wrap(office?`Si vivís en ${city}, consultá por tu DNI en ${office}.`:'¿Tu DNI tiene tu domicilio actual? Revisá qué necesitás para votar en 2027.',1443,51);
-  label('empadronate.com',1690,'650 53px Instrument');label('Guía independiente · Argentina 2027',1751,'500 34px Instrument',860,'#51637c');
+  wrap(language==='en'?(office?`If you live in ${city}, ask ${office} about your DNI.`:'Is your DNI address up to date? Check what you need to vote in 2027.'):office?`Si vivís en ${city}, consultá por tu DNI en ${office}.`:'¿Tu DNI tiene tu domicilio actual? Revisá qué necesitás para votar en 2027.',1443,51);
+  label('empadronate.com',1690,'650 53px Instrument');label(language==='en'?'Independent guide · Argentina 2027':'Guía independiente · Argentina 2027',1751,'500 34px Instrument',860,'#51637c');
  }
- function present(local){
-  const city=local?area.shareCity:null,office=city?(area.type==='Embajada'?'la sección consular en ':'el consulado en ')+(area.id==='CLANG'?'Los Ángeles':area.city):null;
-  const text=office?`¿Vivís en ${city}? Para el cambio de domicilio en el DNI te corresponde ${office}. Revisá qué necesitás para votar desde el exterior en 2027.`:'¿Vivís fuera de Argentina? Fijate si necesitás actualizar el DNI y dónde consultar el padrón para votar en 2027.';
-  by('shareText').textContent=text+'\n'+url+'?utm_source=whatsapp';by('shareStatus').textContent='Vista previa local. No se comparte tu conversación.';
+ function present(regional){
+  const en=language==='en';
+  const city=regional?local(area.shareCity):null,office=city?en?officeNameEn(area):(area.type==='Embajada'?'la sección consular en ':'el consulado en ')+(area.id==='CLANG'?'Los Ángeles':area.city):null;
+  const text=en?(office?`Do you live in ${city}? To change the address on your DNI, contact ${office}. Check what you need to vote from abroad in 2027.`:'Live outside Argentina? Find out if you need to update your DNI and where to check the electoral roll for 2027.'):office?`¿Vivís en ${city}? Para el cambio de domicilio en el DNI te corresponde ${office}. Revisá qué necesitás para votar desde el exterior en 2027.`:'¿Vivís fuera de Argentina? Fijate si necesitás actualizar el DNI y dónde consultar el padrón para votar en 2027.';
+  by('shareText').textContent=text+'\n'+url+'?utm_source=whatsapp'+(en?'&lang=en':'');by('shareStatus').textContent=en?'Local preview. Your conversation is not shared.':'Vista previa local. No se comparte tu conversación.';
   draw(city,office);canvas.setAttribute('aria-label',text);by('igSave').href=canvas.toDataURL('image/jpeg',.9);
   dialog.showModal();dialog.scrollTop=0;
  }
  by('closeShare').onclick=()=>dialog.close();
- by('waCopy').onclick=async()=>{const text=by('shareText');try{await navigator.clipboard.writeText(text.textContent);by('shareStatus').textContent='Texto copiado. Pegalo en WhatsApp.'}catch{const range=document.createRange();range.selectNodeContents(text);const s=getSelection();s.removeAllRanges();s.addRange(range);by('shareStatus').textContent='Copiá el texto seleccionado.'}};
- window.offerShare=(local=false)=>{const b=button(dock,local?'Compartir guía de la zona':'Compartir esta guía',()=>present(local),'share');b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="17" height="18" viewBox="0 0 20 22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M6 8H3v12h14V8h-3M10 13V1m-4 4 4-4 4 4"/></svg>')};
+ by('waCopy').onclick=async()=>{const text=by('shareText');try{await navigator.clipboard.writeText(text.textContent);by('shareStatus').textContent=language==='en'?'Copied. Paste the text into WhatsApp.':'Texto copiado. Pegalo en WhatsApp.'}catch{const range=document.createRange();range.selectNodeContents(text);const s=getSelection();s.removeAllRanges();s.addRange(range);by('shareStatus').textContent=language==='en'?'Copy the selected text.':'Copiá el texto seleccionado.'}};
+ window.offerShare=(local=false)=>{const b=button(dock,'',()=>present(local),'share');add(b,'span',local?pair('Compartir guía de la zona','Share local guide'):pair('Compartir esta guía','Share this guide'));b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="17" height="18" viewBox="0 0 20 22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M6 8H3v12h14V8h-3M10 13V1m-4 4 4-4 4 4"/></svg>')};
 })();
 
 ;{{analytics/client.js}}
