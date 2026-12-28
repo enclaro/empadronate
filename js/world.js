@@ -19,14 +19,16 @@ export function worldIndex(data) {
     areas.push({cc,admin,name:region,region,country,label:`${region}, ${country}`,sub:`Región · ${country}`,isArea:true});
   }
   for (const [cc,country] of labels) areas.push({cc,country,name:country,label:country,sub:'País o territorio',isArea:true});
-  const extra=areas.map(a=>[normalizeText(a.name),a]);
+  // Keep canonical labels and jurisdiction keys unchanged in either language.
+  const regionsEn=new Intl.DisplayNames(['en'],{type:'region'});
+  const extra=areas.map(a=>[a.region?[normalizeText(a.name)]:[normalizeText(a.name),normalizeText(regionsEn.of(a.cc))],a]);
   let last, rows;
   return function searchPlaces(value,limit=18) {
     let q=normalizeText(value).replace(/^(?:vivo en|resido en|me mude a) /,'');
     if (q.length<2 || q.length>110) return [];
     if (q==='sf') q='san francisco ca';
     const key=Array.from(q).slice(0,2).join('');
-    const areasFound=extra.filter(([n])=>n.startsWith(q)).map(([,a])=>a);
+    const areasFound=extra.filter(([names])=>names.some(n=>n.startsWith(q))).map(([,a])=>a);
     if (!Object.hasOwn(data.shards,key)) return areasFound.slice(0,limit);
     if (last!==key) {
       last=key;
@@ -64,7 +66,7 @@ export function worldIndex(data) {
       if(exact.length>=limit)break;
     }
     const others=areasFound.filter(a=>!exact.concat(prefix).some(p=>p.cc===a.cc&&normalizeText(p.name)===normalizeText(a.name)));
-    const priority=others.filter(a=>normalizeText(a.name)===q);
+    const priority=others.filter(a=>normalizeText(a.name)===q||(!a.region&&normalizeText(regionsEn.of(a.cc))===q));
     const sorted=[...priority,...exact,...prefix,...others.filter(a=>!priority.includes(a))];
     const labelsSeen=new Set();
     return sorted.slice(0,limit).map(place=>{

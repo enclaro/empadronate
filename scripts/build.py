@@ -4,6 +4,7 @@
 # ///
 """Build the public static site without reading any local configuration."""
 import base64
+import hashlib
 import json
 import re
 import shutil
@@ -56,6 +57,7 @@ def contacts():
                 raise ValueError(f"Check booking source: {office}")
             verified[office] = entry["email"]
     return (text("js/flow.js")
+            .replace("/*NOTES*/{}", inline(data("instructions.en"), ensure_ascii=False))
             .replace("/*CONTACTS*/{}", inline(verified))
             .replace("/*INQUIRIES*/{}", inline({k: e["email"] for k, e in questions.items()}))
             .replace("/*REQS*/{}", inline({k: appointments[k]["note"] for k in verified}, ensure_ascii=False)))
@@ -66,7 +68,8 @@ def render():
     inputs = {"modules": modules(), "js/flow.js": contacts()}
     for path in ("assets/fonts/instrument-sans-latin.woff2", "assets/sun.png", "assets/globe.jpg", "data/world.gz"):
         inputs[path] = base64.b64encode((ROOT / path).read_bytes()).decode("ascii")
-    for path in ("js/city-viewport.js", "js/dni.js", "css/dni.css", "js/vote.js", "analytics/traffic.js"):
+    for path in ("js/i18n.js", "js/languages.js", "src/languages.html", "css/languages.css",
+                 "js/city-viewport.js", "js/dni.js", "css/dni.css", "js/vote.js", "analytics/traffic.js"):
         inputs[path] = text(path)
     inputs["analytics/client.js"] = text("analytics/client.js").replace(
         "__COUNT_URL__", "https://counts.empadronate.com/v1/count")
@@ -82,14 +85,27 @@ def render():
     return html
 
 
+def privacy():
+    html = text("analytics/privacidad.html")
+    for path in ("js/languages.js", "src/languages.html", "css/languages.css"):
+        html = html.replace("{{" + path + "}}", text(path))
+    font = base64.b64encode((ROOT / "assets/fonts/instrument-sans-latin.woff2").read_bytes()).decode("ascii")
+    html = html.replace("{{font}}", font)
+    # Permit only the local language switch on this otherwise static page.
+    script = html.split("<script>")[1].split("</script>")[0]
+    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode("ascii")
+    return html.replace("{{digest}}", digest)
+
+
 def build(target):
     if target.exists() and (not target.is_dir() or any(target.iterdir())):
         raise SystemExit("Use an empty output directory")
     html = render()
     target.mkdir(parents=True, exist_ok=True)
     sol_icons.build(target)
-    for path in ("assets/sol-2027.jpg", "assets/empadronate-2027.jpg", "analytics/privacidad.html", "vercel.json"):
+    for path in ("assets/sol-2027.jpg", "assets/empadronate-2027.jpg", "vercel.json"):
         shutil.copyfile(ROOT / path, target / Path(path).name)
+    (target / "privacidad.html").write_text(privacy(), encoding="utf-8")
     (target / "index.html").write_bytes(html.encode("utf-8"))
     print(f"Built {target}")
 
