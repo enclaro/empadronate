@@ -59,7 +59,33 @@ function keepReplyVisible(){
   if(delta<0)chat.scrollTop+=delta;
  }
 }
+function domicilioDetails(){
+ const previous=historyStack.at(-1);
+ const old=thread.querySelector('details[data-domicilio]');
+ // Back restores a child count. Drop the city disclosure from that count before moving it.
+ if(old&&previous?.page==='place'&&thread.children[previous.n-1]===old){
+  old.remove();
+  previous.n--;
+ }else if(old)return;
+ if(chosen!=='argentina'||!['place','local','foreign'].includes(stage))return;
+ const box=details('¿Qué implica cambiar mi domicilio al exterior?',
+  'Si registrás el cambio a tiempo y cumplís los requisitos, te incorporan al padrón del exterior. Con ese padrón, el voto es voluntario y solo para elecciones nacionales. Verificá que figures cuando se habilite la consulta.',links.ext);
+ box.dataset.domicilio='';
+ box.ontoggle=()=>{
+  if(box.open&&box.getBoundingClientRect().bottom>chat.getBoundingClientRect().bottom){
+   box.scrollIntoView({block:box.offsetHeight+24>chat.clientHeight?'start':'nearest'});
+  }
+ };
+ box.querySelector('a').textContent='CNE · Voto en el exterior';
+ add(box,'p','Actualizar el domicilio en el DNI no cambia por sí solo tu residencia fiscal.');
+ external(box,'ARCA · Residencia fiscal','https://www.arca.gob.ar/gananciasYBienes/ganancias/conceptos-basicos/residencia.asp');
+ add(box,'p','Si te mudás, tenés que informar el cambio de domicilio dentro de los 30 días.');
+ external(box,'Ley 17.671 · Art. 47','https://www.argentina.gob.ar/normativa/nacional/ley-17671-28130/actualizacion');
+ // Los Ángeles has a final turnero instruction after its two disclosures.
+ if(stage==='local')box.previousElementSibling.before(box);
+}
 function controls(){
+ domicilioDetails();
  voteControls();
  if(stage==='draft'){
   const msg=inquiry(area);
