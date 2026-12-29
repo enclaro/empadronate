@@ -20,7 +20,7 @@ function bindPage() {
   text('headline', 'Vote from abroad');
   text('start', 'Get started');
   text('independent', 'Independent guide');
-  text('privacy', 'Privacy');
+  text('privacy', 'Privacy & sources');
   text('shareTitle', 'Share the guide');
   text('closeShare', 'Close');
   text('waCopy', 'Copy for WhatsApp');
