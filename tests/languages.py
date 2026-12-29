@@ -62,9 +62,16 @@ with sync_playwright() as p:
         assert 'Check whether' in page.evaluate("postalGuide(new Date('2027-05-27T16:00Z'))[1]")
         expect(page.locator('h1')).to_have_text('Vote from abroad')
         expect(page.locator('#privacy')).to_have_attribute('href', '/privacidad.html?lang=en')
-        box = page.locator('.languages').bounding_box()
-        assert (box['width'], box['height']) == (64, 28)
-        assert page.locator('.languages button').first.bounding_box()['height'] == 44
+        def check_switch():
+            control = page.locator('.languages')
+            expect(control).to_have_css('background-color', 'rgba(0, 0, 0, 0)')
+            for btn in control.locator('button').all():
+                box = btn.bounding_box()
+                assert box['height'] >= 44 and box['width'] >= 44
+                assert box['x'] >= 0 and box['x'] + box['width'] <= width
+                expected = 'underline' if btn.get_attribute('aria-pressed') == 'true' else 'none'
+                expect(btn).to_have_css('text-decoration-line', expected)
+        check_switch()
         restart()
         choose('I’m travelling')
         expect(thread).to_contain_text('just visiting')
@@ -76,9 +83,12 @@ with sync_playwright() as p:
         back()
         choose('Yes, it matches')
         choose('Where do I vote?')
+        expect(dock).not_to_contain_text('GeoNames')
         town.fill('1234')
         expect(note).to_contain_text('Don’t enter personal details')
         switch('es')
+        expect(dock).not_to_contain_text('GeoNames')
+        check_switch()
         expect(note).to_contain_text('No ingreses datos personales')
         town.fill('Seattle')
         switch('en')
@@ -143,6 +153,12 @@ with sync_playwright() as p:
         expect(page.locator('header a')).to_have_attribute('href', '/?lang=en')
         switch('es')
         expect(page.locator('main:visible h1')).to_have_text('Privacidad')
+        for lang in ('es', 'en'):
+            switch(lang)
+            check_switch()
+            credits = page.locator('main:visible')
+            expect(credits.get_by_text('GeoNames', exact=True)).to_have_attribute('href', 'https://www.geonames.org/')
+            expect(credits.get_by_text('CC BY 4.0', exact=True)).to_have_attribute('href', 'https://creativecommons.org/licenses/by/4.0/')
         assert not failures, failures
         print(width, 'bilingual guide, errors, district, roll, postal, sharing, drafts, privacy OK')
         page.close()
