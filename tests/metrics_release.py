@@ -23,6 +23,8 @@ with sync_playwright() as p:
    r=rt.request
    if r.is_navigation_request() and r.url.startswith(base):return rt.fulfill(path=root/'index.html',content_type='text/html')
    if r.url==source:return rt.fulfill(body=script,content_type='text/javascript')
+   if r.url.startswith(base+'guide-') and r.url.endswith('.js') and '/' not in r.url[len(base):]:
+    return rt.fulfill(path=root/r.url[len(base):],content_type='text/javascript')
    if r.method=='POST' and r.url in (count,va):
     sent.append((r.url,r.post_data,r.headers));return rt.fulfill(status=204,headers={'access-control-allow-origin':base[:-1]})
    if r.url.startswith(base+'favicon.'):

@@ -18,6 +18,8 @@ __pycache__/
 *.db
 *.csv
 *.mp4
+!assets/empadronate.mp4
+/web/
 *.mov
 *.srt
 *.zip

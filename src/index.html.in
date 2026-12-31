@@ -14,6 +14,11 @@
 <meta property="og:description" content="Revisá el domicilio de tu DNI, encontrá tu consulado y aprendé a verificar dónde votás. Una guía independiente para argentinos en el exterior.">
 <meta property="og:url" content="https://empadronate.com/">
 <meta property="og:image" content="https://empadronate.com/sol-2027.jpg">
+<meta property="og:video" content="https://empadronate.com/empadronate.mp4">
+<meta property="og:video:secure_url" content="https://empadronate.com/empadronate.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Empadronate. Votá desde el exterior. Un globo conecta ciudades del mundo con la Argentina.">
