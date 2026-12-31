@@ -45,3 +45,9 @@ Consultá [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDU
 - **Datos mundiales adaptados:** [GeoNames](https://www.geonames.org/), con nombres normalizados y coordenadas redondeadas, bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Tipografía:** Instrument Sans ([assets/fonts/OFL.txt](assets/fonts/OFL.txt)).
 - **Datos oficiales:** conservan sus propios términos.
+
+## Vista previa animada
+
+Para publicar, generá `dist/` en una carpeta limpia con `uv run scripts/build.py dist --web`. La versión web carga el mismo programa desde un archivo local con integridad verificada. Sin `--web` el HTML sigue siendo autónomo.
+
+Para volver a generar el video de seis segundos, ejecutá `uv run scripts/share_motion.py` con Chromium y FFmpeg instalados. Los clientes que no leen `og:video` pueden usar la imagen JPEG de `og:image`.

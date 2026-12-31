@@ -97,13 +97,26 @@ def privacy():
     return html.replace("{{digest}}", digest)
 
 
-def build(target):
+def build(target, *, web=False):
     if target.exists() and (not target.is_dir() or any(target.iterdir())):
         raise SystemExit("Use an empty output directory")
     html = render()
     target.mkdir(parents=True, exist_ok=True)
+    if web:
+        # Leave the offline export standalone. Serve the identical script separately
+        # on the web so Messages can read the page within its HTML budget.
+        start, rest = html.split("<script>", 1)
+        script, end = rest.split("</script>", 1)
+        digest = hashlib.sha256(script.encode()).digest()
+        filename = "guide-" + digest.hex()[:16] + ".js"
+        integrity = "sha256-" + base64.b64encode(digest).decode()
+        (target / filename).write_bytes(script.encode())
+        assert start.count("script-src 'unsafe-inline'") == 1
+        start = start.replace("script-src 'unsafe-inline' https://empadronate.com/_vercel/insights/script.js", "script-src 'self'")
+        html = start + f'<script src="/{filename}" integrity="{integrity}"></script>' + end
+        assert len(html.encode()) < 1_000_000 and "script-src 'self'" in html
     sol_icons.build(target)
-    for path in ("assets/sol-2027.jpg", "assets/empadronate-2027.jpg", "vercel.json"):
+    for path in ("assets/sol-2027.jpg", "assets/empadronate-2027.jpg", "assets/empadronate.mp4", "vercel.json"):
         shutil.copyfile(ROOT / path, target / Path(path).name)
     (target / "privacidad.html").write_text(privacy(), encoding="utf-8")
     (target / "index.html").write_bytes(html.encode("utf-8"))
@@ -111,4 +124,9 @@ def build(target):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1] if len(sys.argv) > 1 else "dist").resolve())
+    import argparse
+    cli = argparse.ArgumentParser()
+    cli.add_argument("destination", nargs="?", default="dist")
+    cli.add_argument("--web", action="store_true")
+    options = cli.parse_args()
+    build(Path(options.destination).resolve(), web=options.web)
